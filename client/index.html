@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ping Pong Multiplayer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="toolbar">
+      <h1 class="title">🏓 Ping Pong – Multiplayer</h1>
+      <div class="controls">
+        <button id="startBtn" class="btn">Start</button>
+        <button id="pauseBtn" class="btn">Pause</button>
+        <button id="resetBtn" class="btn">Reset</button>
+      </div>
+    </header>
+
+    <section class="side">
+      <div class="panel">
+        <div class="panel-title">Login</div>
+        <label class="row">
+          <span>Player name</span>
+          <input id="playerName" class="input" placeholder="Your name" maxlength="20"/>
+        </label>
+        <label class="row">
+          <span>Room</span>
+          <input id="roomId" class="input" placeholder="PONG" maxlength="12"/>
+        </label>
+        <button id="connectBtn" class="btn primary">Join Room</button>
+        <div id="status" class="status">Not connected</div>
+      </div>
+
+      <div class="panel small">
+        <div class="panel-title">Players</div>
+        <div class="players">
+          <div><b>Left:</b> <span id="leftName">—</span></div>
+          <div><b>Right:</b> <span id="rightName">—</span></div>
+          <div><b>You are:</b> <span id="youSide">—</span></div>
+        </div>
+      </div>
+
+      <div class="panel small">
+        <div class="panel-title">Controls</div>
+        <ul>
+          <li>W / S to move</li>
+          <li>↑ / ↓ also work</li>
+          <li>Space to Start/Pause</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="game" width="900" height="540"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-box">
+            <div class="overlay-title">Join a room to play</div>
+            <div class="overlay-sub">Enter your name and a room ID, then press <b>Join Room</b>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">Score: <span id="scoreL">0</span> – <span id="scoreR">0</span></div>
+    </section>
+
+    <footer class="foot">
+      Authoritative server with WebSockets. Both players must join the same room.
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
